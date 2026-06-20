@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_it_import_csv_wizard_form" model="ir.ui.view">
+        <field name="name">it.import.csv.wizard.form</field>
+        <field name="model">it.import.csv.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Import CSV Équipements">
+                <group string="Fichier à importer" invisible="import_effectue">
+                    <field name="fichier_csv" filename="nom_fichier"/>
+                    <field name="nom_fichier" invisible="1"/>
+                </group>
+                <group string="Résultats" invisible="not import_effectue">
+                    <field name="nb_crees"/>
+                    <field name="nb_ignores"/>
+                    <field name="nb_erreurs"/>
+                </group>
+                <group string="Rapport détaillé" invisible="not import_effectue">
+                    <field name="rapport" nolabel="1"/>
+                </group>
+                <footer>
+                    <button name="action_importer"
+                            string="Importer"
+                            type="object"
+                            class="btn-primary"
+                            invisible="import_effectue"/>
+                    <button string="Fermer" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_it_import_csv_wizard" model="ir.actions.act_window">
+        <field name="name">Importer des équipements (CSV)</field>
+        <field name="res_model">it.import.csv.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

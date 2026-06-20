@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Vue liste -->
+    <record id="view_it_equipement_tree" model="ir.ui.view">
+        <field name="name">it.equipement.tree</field>
+        <field name="model">it.equipement</field>
+        <field name="arch" type="xml">
+            <list string="Équipements">
+                <field name="reference"/>
+                <field name="name"/>
+                <field name="categorie"/>
+                <field name="marque"/>
+                <field name="numero_serie"/>
+                <field name="employe_id"/>
+                <field name="site"/>
+                <field name="state" widget="badge"
+                    decoration-success="state == 'affecte'"
+                    decoration-warning="state == 'maintenance'"
+                    decoration-danger="state == 'retire'"
+                    decoration-info="state == 'brouillon'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Vue formulaire -->
+    <record id="view_it_equipement_form" model="ir.ui.view">
+        <field name="name">it.equipement.form</field>
+        <field name="model">it.equipement</field>
+        <field name="arch" type="xml">
+            <form string="Équipement">
+                <header>
+                    <button name="action_affecter" string="Affecter"
+                        type="object" class="btn-primary"
+                        invisible="state != 'brouillon'"/>
+                    <button name="action_mettre_en_maintenance"
+                        string="Mettre en maintenance" type="object"
+                        invisible="state not in ['brouillon','affecte']"/>
+                    <button name="action_retirer" string="Retirer"
+                        type="object" class="btn-danger"
+                        invisible="state == 'retire'"/>
+                    <button name="action_remettre_brouillon"
+                        string="Remettre en brouillon" type="object"
+                        invisible="state == 'brouillon'"/>
+                    <field name="state" widget="statusbar"
+                        statusbar_visible="brouillon,affecte,maintenance,retire"/>
+               </header>
+                    <button name="action_open_reaffectation_wizard" string="Réaffecter"
+                        type="object" class="btn-primary"
+                        invisible="state != 'affecte'"/>
+                        
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Nom de l'équipement"/></h1>
+                        <h4><field name="reference" readonly="1"/></h4>
+                    </div>
+                    <group>
+                        <group string="Informations générales">
+                            <field name="categorie"/>
+                            <field name="marque"/>
+                            <field name="modele"/>
+                            <field name="numero_serie"/>
+                        </group>
+                        <group string="Affectation">
+                            <field name="employe_id"/>
+                            <field name="departement_id"/>
+                            <field name="site"/>
+                            <field name="localisation"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Informations financières">
+                            <field name="valeur_achat"/>
+                            <field name="date_achat"/>
+                        </group>
+                        <group string="Garantie">
+                            <field name="date_fin_garantie"/>
+                            <field name="jours_avant_expiration"/>
+                            <field name="garantie_expiree"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Affectations">
+                            <field name="affectation_ids">
+                                <list>
+                                    <field name="date_affectation"/>
+                                    <field name="employe_id"/>
+                                    <field name="departement_id"/>
+                                    <field name="date_retour"/>
+                                    <field name="motif"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Interventions">
+                            <field name="intervention_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="type_intervention"/>
+                                    <field name="date_debut"/>
+                                    <field name="date_fin"/>
+                                    <field name="cout"/>
+                                    <field name="state"/>
+                                </list>
+                            </field>
+                            <group>
+                                <field name="nb_interventions"/>
+                                <field name="cout_total_maintenance"/>
+                            </group>
+                        </page>
+                        <page string="Contrats">
+                            <field name="contrat_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="type_contrat"/>
+                                    <field name="date_fin"/>
+                                    <field name="jours_restants"/>
+                                    <field name="state"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vue kanban -->
+    <record id="view_it_equipement_kanban" model="ir.ui.view">
+        <field name="name">it.equipement.kanban</field>
+        <field name="model">it.equipement</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state">
+                <field name="name"/>
+                <field name="categorie"/>
+                <field name="employe_id"/>
+                <field name="state"/>
+                <field name="garantie_expiree"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_global_click">
+                            <strong><field name="name"/></strong>
+                            <div>Catégorie : <field name="categorie"/></div>
+                            <div>Employé : <field name="employe_id"/></div>
+                            <div t-if="record.garantie_expiree.raw_value"
+                                class="text-danger">⚠ Garantie expirée</div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_it_equipement" model="ir.actions.act_window">
+        <field name="name">Équipements</field>
+        <field name="res_model">it.equipement</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="help" type="xml">
+            <p class="o_view_nocontent_smiling_face">
+                Créez votre premier équipement !
+            </p>
+        </field>
+    </record>
+
+</odoo>

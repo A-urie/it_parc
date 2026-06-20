@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="it_reaffectation_wizard_form" model="ir.ui.view">
+        <field name="name">it.reaffectation.wizard.form</field>
+        <field name="model">it.reaffectation.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Réaffectation d'équipement">
+                <group>
+                    <field name="equipement_id" readonly="1"/>
+                    <field name="employe_id"/>
+                    <field name="departement_id"/>
+                    <field name="date_affectation"/>
+                    <field name="motif" colspan="2"/>
+                </group>
+                <footer>
+                    <button string="Réaffecter" type="object" name="action_reaffecter" class="btn-primary"/>
+                    <button string="Annuler" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_it_reaffectation_wizard" model="ir.actions.act_window">
+        <field name="name">Réaffecter l'équipement</field>
+        <field name="res_model">it.reaffectation.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

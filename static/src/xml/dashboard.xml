@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="it_parc.Dashboard">
+        <div class="it_parc_dashboard p-4" style="overflow-y: auto; height: 100%; padding-bottom: 50px;">
+            <h2 class="mb-4">Tableau de bord - Parc Informatique</h2>
+
+            <!-- KPIs -->
+            <div class="row mb-4">
+                <div class="col-md-3">
+                    <div class="card text-white bg-primary shadow">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Total Équipements</h5>
+                            <h2><t t-esc="state.total_equipements"/></h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-white bg-success shadow">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Équipements Affectés</h5>
+                            <h2><t t-esc="state.equipements_affectes"/></h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-white bg-warning shadow">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">En Maintenance</h5>
+                            <h2><t t-esc="state.equipements_maintenance"/></h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-white bg-danger shadow">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Garanties Expirées</h5>
+                            <h2><t t-esc="state.garanties_expirees"/></h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ligne 2 KPIs -->
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <div class="card shadow">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Coût Total Maintenance</h5>
+                            <h3 class="text-danger"><t t-esc="state.cout_total"/> FCFA</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Contrats Actifs</h5>
+                            <h3 class="text-success"><t t-esc="state.contrats_actifs"/></h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Alertes Non Traitées</h5>
+                            <h3 class="text-warning"><t t-esc="state.alertes_non_traitees"/></h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Graphique -->
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card shadow">
+                        <div class="card-header">
+                            <h5>Répartition par catégorie</h5>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="chartCategories" height="250"/>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card shadow">
+                        <div class="card-header">
+                            <h5>Répartition par état</h5>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="chartEtats" height="250"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

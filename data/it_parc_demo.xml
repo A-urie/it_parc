@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- ==================== ÉQUIPEMENTS ==================== -->
+        <record id="equip_01" model="it.equipement">
+            <field name="name">Ordinateur Bureau 01</field>
+            <field name="categorie">poste_travail</field>
+            <field name="marque">Dell</field>
+            <field name="modele">OptiPlex 7090</field>
+            <field name="numero_serie">SN-DELL-001</field>
+            <field name="valeur_achat">450000</field>
+            <field name="date_achat">2023-01-15</field>
+            <field name="date_fin_garantie">2026-01-15</field>
+            <field name="site">abidjan_1</field>
+            <field name="localisation">Bureau 101</field>
+            <field name="state">affecte</field>
+        </record>
+
+        <record id="equip_02" model="it.equipement">
+            <field name="name">Ordinateur Bureau 02</field>
+            <field name="categorie">poste_travail</field>
+            <field name="marque">HP</field>
+            <field name="modele">EliteDesk 800</field>
+            <field name="numero_serie">SN-HP-002</field>
+            <field name="valeur_achat">380000</field>
+            <field name="date_achat">2023-03-10</field>
+            <field name="date_fin_garantie">2025-03-10</field>
+            <field name="site">abidjan_1</field>
+            <field name="localisation">Bureau 102</field>
+            <field name="state">affecte</field>
+        </record>
+
+        <record id="equip_03" model="it.equipement">
+            <field name="name">Serveur Principal</field>
+            <field name="categorie">serveur</field>
+            <field name="marque">Dell</field>
+            <field name="modele">PowerEdge R740</field>
+            <field name="numero_serie">SN-SRV-003</field>
+            <field name="valeur_achat">2500000</field>
+            <field name="date_achat">2022-06-01</field>
+            <field name="date_fin_garantie">2025-06-01</field>
+            <field name="site">abidjan_1</field>
+            <field name="localisation">Salle serveur</field>
+            <field name="state">affecte</field>
+        </record>
+
+        <record id="equip_04" model="it.equipement">
+            <field name="name">Imprimante Réseau 01</field>
+            <field name="categorie">imprimante</field>
+            <field name="marque">HP</field>
+            <field name="modele">LaserJet Pro M404n</field>
+            <field name="numero_serie">SN-IMP-004</field>
+            <field name="valeur_achat">180000</field>
+            <field name="date_achat">2023-05-20</field>
+            <field name="date_fin_garantie">2025-05-20</field>
+            <field name="site">abidjan_2</field>
+            <field name="localisation">Salle reprographie</field>
+            <field name="state">affecte</field>
+        </record>
+
+        <record id="equip_05" model="it.equipement">
+            <field name="name">Switch Réseau Principal</field>
+            <field name="categorie">reseau</field>
+            <field name="marque">Cisco</field>
+            <field name="modele">Catalyst 2960</field>
+            <field name="numero_serie">SN-NET-005</field>
+            <field name="valeur_achat">750000</field>
+            <field name="date_achat">2021-09-01</field>
+            <field name="date_fin_garantie">2024-09-01</field>
+            <field name="site">abidjan_1</field>
+            <field name="localisation">Salle réseau</field>
+            <field name="state">maintenance</field>
+        </record>
+
+        <record id="equip_06" model="it.equipement">
+            <field name="name">Téléphone IP Direction</field>
+            <field name="categorie">telephone</field>
+            <field name="marque">Cisco</field>
+            <field name="modele">IP Phone 7841</field>
+            <field name="numero_serie">SN-TEL-006</field>
+            <field name="valeur_achat">95000</field>
+            <field name="date_achat">2022-11-15</field>
+            <field name="date_fin_garantie">2025-11-15</field>
+            <field name="site">abidjan_1</field>
+            <field name="localisation">Bureau Direction</field>
+            <field name="state">affecte</field>
+        </record>
+
+        <record id="equip_07" model="it.equipement">
+            <field name="name">Laptop Technicien 01</field>
+            <field name="categorie">poste_travail</field>
+            <field name="marque">Lenovo</field>
+            <field name="modele">ThinkPad T14</field>
+            <field name="numero_serie">SN-LEN-007</field>
+            <field name="valeur_achat">620000</field>
+            <field name="date_achat">2024-01-10</field>
+            <field name="date_fin_garantie">2027-01-10</field>
+            <field name="site">abidjan_2</field>
+            <field name="localisation">Open Space</field>
+            <field name="state">affecte</field>
+        </record>
+
+        <record id="equip_08" model="it.equipement">
+            <field name="name">Serveur Backup</field>
+            <field name="categorie">serveur</field>
+            <field name="marque">HP</field>
+            <field name="modele">ProLiant DL380</field>
+            <field name="numero_serie">SN-SRV-008</field>
+            <field name="valeur_achat">1800000</field>
+            <field name="date_achat">2022-03-15</field>
+            <field name="date_fin_garantie">2025-03-15</field>
+            <field name="site">bouake</field>
+            <field name="localisation">Salle serveur Bouaké</field>
+            <field name="state">affecte</field>
+        </record>
+
+        <record id="equip_09" model="it.equipement">
+            <field name="name">Imprimante Couleur 02</field>
+            <field name="categorie">imprimante</field>
+            <field name="marque">Canon</field>
+            <field name="modele">imageRUNNER 2630</field>
+            <field name="numero_serie">SN-IMP-009</field>
+            <field name="valeur_achat">320000</field>
+            <field name="date_achat">2023-08-01</field>
+            <field name="date_fin_garantie">2026-08-01</field>
+            <field name="site">abidjan_2</field>
+            <field name="localisation">Bureau Comptabilité</field>
+            <field name="state">affecte</field>
+        </record>
+
+        <record id="equip_10" model="it.equipement">
+            <field name="name">PC Ancien à Retirer</field>
+            <field name="categorie">poste_travail</field>
+            <field name="marque">Acer</field>
+            <field name="modele">Veriton M200</field>
+            <field name="numero_serie">SN-ACR-010</field>
+            <field name="valeur_achat">200000</field>
+            <field name="date_achat">2019-04-01</field>
+            <field name="date_fin_garantie">2022-04-01</field>
+            <field name="site">abidjan_1</field>
+            <field name="localisation">Réserve</field>
+            <field name="state">retire</field>
+        </record>
+
+        <!-- ==================== CONTRATS ==================== -->
+        <record id="contrat_01" model="it.contrat">
+            <field name="name">Contrat Maintenance Dell 2024</field>
+            <field name="fournisseur_id" ref="base.res_partner_1"/>
+            <field name="type_contrat">maintenance</field>
+            <field name="date_debut">2024-01-01</field>
+            <field name="date_fin">2026-12-31</field>
+            <field name="montant">1200000</field>
+            <field name="state">actif</field>
+        </record>
+
+        <record id="contrat_02" model="it.contrat">
+            <field name="name">Licence Microsoft 365</field>
+            <field name="fournisseur_id" ref="base.res_partner_1"/>
+            <field name="type_contrat">licence</field>
+            <field name="date_debut">2024-06-01</field>
+            <field name="date_fin">2025-05-31</field>
+            <field name="montant">850000</field>
+            <field name="state">expire</field>
+        </record>
+
+        <record id="contrat_03" model="it.contrat">
+            <field name="name">Support Cisco Réseau</field>
+            <field name="fournisseur_id" ref="base.res_partner_1"/>
+            <field name="type_contrat">support</field>
+            <field name="date_debut">2025-01-01</field>
+            <field name="date_fin">2026-08-15</field>
+            <field name="montant">600000</field>
+            <field name="state">actif</field>
+        </record>
+
+        <!-- ==================== INTERVENTIONS ==================== -->
+        <record id="interv_01" model="it.intervention">
+            <field name="name">Remplacement disque dur SRV-003</field>
+            <field name="equipement_id" ref="equip_03"/>
+            <field name="type_intervention">corrective</field>
+            <field name="date_debut">2025-03-10 08:00:00</field>
+            <field name="date_fin">2025-03-10 12:00:00</field>
+            <field name="cout">75000</field>
+            <field name="rapport">Disque dur défaillant remplacé par un SSD 1To.</field>
+            <field name="state">termine</field>
+        </record>
+
+        <record id="interv_02" model="it.intervention">
+            <field name="name">Maintenance préventive Switch Cisco</field>
+            <field name="equipement_id" ref="equip_05"/>
+            <field name="type_intervention">preventive</field>
+            <field name="date_debut">2025-04-15 09:00:00</field>
+            <field name="date_fin">2025-04-15 11:00:00</field>
+            <field name="cout">30000</field>
+            <field name="rapport">Nettoyage, mise à jour firmware, vérification des ports.</field>
+            <field name="state">termine</field>
+        </record>
+
+        <record id="interv_03" model="it.intervention">
+            <field name="name">Réinstallation OS PC-002</field>
+            <field name="equipement_id" ref="equip_02"/>
+            <field name="type_intervention">corrective</field>
+            <field name="date_debut">2025-05-20 14:00:00</field>
+            <field name="date_fin">2025-05-20 17:00:00</field>
+            <field name="cout">20000</field>
+            <field name="rapport">Réinstallation Windows 11 suite à infection malware.</field>
+            <field name="state">termine</field>
+        </record>
+
+        <record id="interv_04" model="it.intervention">
+            <field name="name">Remplacement cartouche imprimante</field>
+            <field name="equipement_id" ref="equip_04"/>
+            <field name="type_intervention">preventive</field>
+            <field name="date_debut">2026-06-01 10:00:00</field>
+            <field name="date_fin">2026-06-01 10:30:00</field>
+            <field name="cout">45000</field>
+            <field name="rapport">Remplacement cartouche toner et nettoyage.</field>
+            <field name="state">termine</field>
+        </record>
+
+        <record id="interv_05" model="it.intervention">
+            <field name="name">Diagnostic Serveur Backup</field>
+            <field name="equipement_id" ref="equip_08"/>
+            <field name="type_intervention">corrective</field>
+            <field name="date_debut">2026-06-19 08:00:00</field>
+            <field name="date_fin">2026-06-19 10:00:00</field>
+            <field name="cout">50000</field>
+            <field name="rapport">Diagnostic en cours suite à alertes de surchauffe.</field>
+            <field name="state">en_cours</field>
+        </record>
+
+    </data>
+</odoo>

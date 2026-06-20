@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_it_alerte_scan_wizard_form" model="ir.ui.view">
+        <field name="name">it.alerte.scan.wizard.form</field>
+        <field name="model">it.alerte.scan.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Scanner les alertes">
+                <group string="Paramètres">
+                    <field name="delai_garantie"/>
+                    <field name="delai_contrat"/>
+                </group>
+                <group string="Résultat" invisible="not scan_effectue">
+                    <field name="nb_alertes_crees"/>
+                </group>
+                <footer>
+                    <button name="action_scanner"
+                            string="Lancer le scan"
+                            type="object"
+                            class="btn-primary"/>
+                    <button string="Fermer" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_it_alerte_scan_wizard" model="ir.actions.act_window">
+        <field name="name">Scanner les alertes</field>
+        <field name="res_model">it.alerte.scan.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

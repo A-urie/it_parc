@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_it_alerte_tree" model="ir.ui.view">
+        <field name="name">it.alerte.tree</field>
+        <field name="model">it.alerte</field>
+        <field name="arch" type="xml">
+            <list string="Alertes">
+                <field name="name"/>
+                <field name="type_alerte"/>
+                <field name="equipement_id"/>
+                <field name="contrat_id"/>
+                <field name="date_alerte"/>
+                <field name="jours_restants"/>
+                <field name="traite"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_it_alerte_form" model="ir.ui.view">
+        <field name="name">it.alerte.form</field>
+        <field name="model">it.alerte</field>
+        <field name="arch" type="xml">
+            <form string="Alerte">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="type_alerte"/>
+                            <field name="date_alerte"/>
+                            <field name="jours_restants"/>
+                            <field name="traite"/>
+                        </group>
+                        <group>
+                            <field name="equipement_id"/>
+                            <field name="contrat_id"/>
+                        </group>
+                    </group>
+                    <field name="notes"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_it_alerte" model="ir.actions.act_window">
+        <field name="name">Alertes</field>
+        <field name="res_model">it.alerte</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_it_export_excel_wizard_form" model="ir.ui.view">
+        <field name="name">it.export.excel.wizard.form</field>
+        <field name="model">it.export.excel.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Export Excel">
+                <group>
+                    <field name="type_export"/>
+                </group>
+                <footer>
+                    <button name="action_exporter" string="Exporter" 
+                        type="object" class="btn-primary"/>
+                    <button string="Annuler" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_it_export_excel_wizard" model="ir.actions.act_window">
+        <field name="name">Export Excel</field>
+        <field name="res_model">it.export.excel.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Bouton dans le menu IT Parc -->
+    <record id="action_it_export_excel_server" model="ir.actions.server">
+        <field name="name">Exporter en Excel</field>
+        <field name="model_id" ref="model_it_equipement"/>
+        <field name="binding_model_id" ref="model_it_equipement"/>
+        <field name="binding_type">action</field>
+        <field name="state">code</field>
+        <field name="code">
+action = env['it.export.excel.wizard'].create({}).action_exporter()
+        </field>
+    </record>
+
+</odoo>
