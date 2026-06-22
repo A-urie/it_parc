@@ -32,7 +32,10 @@ Trois rapports imprimables : fiche individuelle d'équipement, rapport d'inventa
 Trois fichiers téléchargeables : inventaire complet, synthèse des coûts de maintenance, liste des contrats expirant dans les 60 jours.
 
 ### 9. Dashboard OWL
-Tableau de bord avec indicateurs clés (KPIs) et graphique, développé en composant OWL. Données chargées via RPC depuis un modèle Python.
+Tableau de bord avec indicateurs clés (KPIs) et graphiques, développé en composant OWL. Données chargées via RPC depuis un modèle Python. Inclut les statistiques des équipements, contrats, alertes et tickets.
+
+### 10. Système de tickets d'intervention
+Gestion des demandes d'intervention soumises par les employés. Workflow à quatre états : **Nouveau → En cours → Résolu → Annulé**. Assignation d'un technicien, lien vers l'intervention créée, suivi par priorité (faible, normale, haute, urgente). Indicateurs tickets intégrés au dashboard OWL.
 
 ---
 

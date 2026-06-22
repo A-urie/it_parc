@@ -42,6 +42,8 @@
         'data/it_parc_demo.xml',
         'wizards/it_contrat_renouvellement_wizard.xml',
         'data/it_parc_cron.xml',
+        'data/it_ticket_sequence.xml',
+        'views/it_ticket_views.xml',
     
     ],
 

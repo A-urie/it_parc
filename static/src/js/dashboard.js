@@ -19,6 +19,9 @@ export class ItParcDashboard extends Component {
             alertes_non_traitees: 0,
             categories: [],
             etats: [],
+            tickets_nouveaux: 0,
+            tickets_en_cours: 0,
+            tickets_resolus: 0,
         });
 
         onMounted(async () => {
@@ -64,6 +67,13 @@ export class ItParcDashboard extends Component {
         // Alertes non traitées
         const alertes = await this.orm.searchCount("it.alerte", [["traite", "=", false]]);
         this.state.alertes_non_traitees = alertes;
+        // Tickets
+        const tickets_nouveaux = await this.orm.searchCount("it.ticket", [["state", "=", "nouveau"]]);
+        const tickets_en_cours = await this.orm.searchCount("it.ticket", [["state", "=", "en_cours"]]);
+        const tickets_resolus = await this.orm.searchCount("it.ticket", [["state", "=", "resolu"]]);
+        this.state.tickets_nouveaux = tickets_nouveaux;
+        this.state.tickets_en_cours = tickets_en_cours;
+        this.state.tickets_resolus = tickets_resolus;
     }
 
     renderCharts() {

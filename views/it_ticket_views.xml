@@ -1,0 +1,116 @@
+<odoo>
+    <data>
+
+        <!-- Form View -->
+        <record id="view_it_ticket_form" model="ir.ui.view">
+            <field name="name">it.ticket.form</field>
+            <field name="model">it.ticket</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_prendre_en_charge" string="Prendre en charge"
+                                type="object" invisible="state != 'nouveau'"
+                                class="btn-primary"/>
+                        <button name="action_resoudre" string="Résoudre"
+                                type="object" invisible="state != 'en_cours'"
+                                class="btn-success"/>
+                        <button name="action_annuler" string="Annuler"
+                                type="object" invisible="state in ['resolu','annule']"
+                                class="btn-danger"/>
+                        <button name="action_nouveau" string="Réinitialiser"
+                                type="object" invisible="state != 'annule'"/>
+                        <field name="state" widget="statusbar"
+                               statusbar_visible="nouveau,en_cours,resolu"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1><field name="name" readonly="1"/></h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="demandeur_id"/>
+                                <field name="equipement_id"/>
+                                <field name="priorite" widget="priority"/>
+                            </group>
+                            <group>
+                                <field name="technicien_id"/>
+                                <field name="intervention_id"/>
+                                <field name="date_creation"/>
+                                <field name="date_resolution"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Description">
+                                <field name="description" placeholder="Décrivez le problème..."/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- List View -->
+        <record id="view_it_ticket_list" model="ir.ui.view">
+            <field name="name">it.ticket.list</field>
+            <field name="model">it.ticket</field>
+            <field name="arch" type="xml">
+                <list decoration-danger="state == 'annule'"
+                      decoration-success="state == 'resolu'"
+                      decoration-info="state == 'en_cours'">
+                    <field name="name"/>
+                    <field name="demandeur_id"/>
+                    <field name="equipement_id"/>
+                    <field name="priorite" widget="priority"/>
+                    <field name="technicien_id"/>
+                    <field name="state" widget="badge"/>
+                    <field name="date_creation"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Kanban View -->
+        <record id="view_it_ticket_kanban" model="ir.ui.view">
+            <field name="name">it.ticket.kanban</field>
+            <field name="model">it.ticket</field>
+            <field name="arch" type="xml">
+                <kanban default_group_by="state">
+                    <field name="name"/>
+                    <field name="priorite"/>
+                    <field name="equipement_id"/>
+                    <field name="technicien_id"/>
+                    <field name="state"/>
+                    <templates>
+                        <t t-name="card">
+                            <div class="oe_kanban_card">
+                                <strong><field name="name"/></strong>
+                                <div><field name="equipement_id"/></div>
+                                <div>Technicien : <field name="technicien_id"/></div>
+                                <div><field name="priorite" widget="priority"/></div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="action_it_ticket" model="ir.actions.act_window">
+            <field name="name">Tickets</field>
+            <field name="res_model">it.ticket</field>
+            <field name="view_mode">list,kanban,form</field>
+        </record>
+
+        <!-- Menu -->
+        <menuitem id="menu_it_ticket"
+                  name="Tickets"
+                  parent="menu_it_parc_root"
+                  action="action_it_ticket"
+                  sequence="25"/>
+
+    </data>
+</odoo>

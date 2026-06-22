@@ -17,3 +17,4 @@ access_it_export_excel_wizard_technicien,it.export.excel.wizard technicien,model
 access_it_contrat_renouvellement_wizard,it.contrat.renouvellement.wizard,model_it_contrat_renouvellement_wizard,it_parc.group_it_manager,1,1,1,1
 access_it_alerte_scan_wizard,it.alerte.scan.wizard,model_it_alerte_scan_wizard,it_parc.group_it_manager,1,1,1,1
 access_it_import_csv_wizard,it.import.csv.wizard,model_it_import_csv_wizard,it_parc.group_it_manager,1,1,1,1
+it_parc.access_it_ticket,access_it_ticket,it_parc.model_it_ticket,base.group_user,1,1,1,1
